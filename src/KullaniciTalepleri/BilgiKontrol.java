@@ -1,6 +1,9 @@
 package KullaniciTalepleri;
+import Dosya.DosyaIslemleri;
+
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Locale;
 import java.util.Scanner;
 
 public class BilgiKontrol<T> {
@@ -11,11 +14,10 @@ public class BilgiKontrol<T> {
     public void setVeri(T veri) {
         this.veri = veri;
     }
-    public void yeniUrunKontrolEt(T veri) throws HataliUrunException  {
+    public int yeniUrunKontrolEt(T veri) throws HataliUrunException  {
         String urunBilgisiOkuma = String.valueOf(veri);
         String[] urunBilgisiDizisi = new String[4];
         urunBilgisiDizisi = urunBilgisiOkuma.split(",");
-
     if (urunBilgisiDizisi.length != 4) {
         throw new HataliUrunException("Eksik veya fazla ürün bilgisi girdiniz.");
     }
@@ -41,6 +43,10 @@ public class BilgiKontrol<T> {
                 throw new HataliUrunException("İsim yerine rakam giremezsiniz.");
             }
         }
+        if(DosyaIslemleri.urunVarMi(kod)){
+            throw new HataliUrunException(urunBilgisiDizisi[0]+  " kodu ile kayıtlı ürün var!");
+        }
+        return kod;
     }
 }
 

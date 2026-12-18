@@ -10,7 +10,7 @@ public class Main {
        (generic) fiyatIslemleri-> normal fiyat(interface olabilir)
        (generic)fiyatIslemleri-> indirimli fiyat
        giriş sayfası (singleton)
-       stok sınıfı
+       stok sınıfı2
          */
         KullaniciTalepleri.Giris.karsilamaEkrani();
 
