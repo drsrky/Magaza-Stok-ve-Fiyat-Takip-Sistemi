@@ -1,8 +1,7 @@
-package KullaniciTalepleri;
+package menu;
 import Dosya.DosyaIslemleri;
-import Urunler.Urunler;
+import exception.HataliUrunException;
 
-import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
@@ -13,12 +12,11 @@ public abstract class Giris {
         System.out.println("Mağaza Stok ve Fiyat Takip Sistemi'ne Hoşgeldiniz!");
         Scanner scanner = new Scanner(System.in);
         while (true) {
-            System.out.println("Yapmak istediğiniz işlemi tuşlayınız."
-                    + "\n1-Ürün Listesi Görüntüleme"
-                    + "\n2-Yeni Ürün Ekleme"
-                    + "\n3-Fiyat Güncelleme"+
-                     "\n4-Stok Güncelleme"
-                    + "\n5-İndirim Tarihlerini Görüntüleme");
+            System.out.println("1 - Ürünleri listeleme\n2 - Yeni ürün ekleme\n3 - Ürün silme" +
+                    "\n4 - Ürün fiyatını güncelleme\n5 - Stok girişi / çıkışı\n6 - Kampanya tanımlama" +
+                    "\n7 - İndirim tarihlerini görüntüleme\n8 - Satış kaydı oluşturma\n9 - Ürün ara ve detayları görme" +
+                    "\n10 - Kategori bazlı rapor\n11 - Satış geçmişi\n12 - Stok hareketleri\n13 - Genel envanter raporu" +
+                    "\n14 - Şifre değiştirme\n0 - Çıkış");
             try {
                 int sayi = scanner.nextInt();
                 if (sayi >= 1 && sayi <= 5) {
