@@ -1,7 +1,9 @@
 package exception;
-
+//unchecked
+//geçersiz bir değer girildiğinde fırlatılır
 public class GecersizDegerException extends RuntimeException {
-    public GecersizDegerException(String message) {
-        super(message);
+    //hata mesajını üst sınıfa iletir
+    public GecersizDegerException(String mesaj) {
+        super(mesaj);
     }
 }
