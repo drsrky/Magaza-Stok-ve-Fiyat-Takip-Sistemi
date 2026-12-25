@@ -20,12 +20,31 @@ public class DosyaIslemleri {
     private DosyaIslemleri(){}
     //bu sınıftan nesne oluşturulmasını engelliyoruz
     public static String veriKlasorunuBul(){
-        //veri klasörünün olabileceği yolları kontrol ediyoruz
-        String[] adaylar={"veri", "../veri", "proje_duzenleme/veri", "../proje_duzenleme/veri"};
-        for(String aday:adaylar){
-            File klasor=new File(aday);
-            if(klasor.isDirectory() && new File(klasor,"urunler.txt").isFile()) return aday;
+        //önce programın çalıştırıldığı klasöre ve yakınındaki klasörlere bakıyoruz
+        List<File> adaylar=new ArrayList<>();
+        adaylar.add(new File("veri"));
+        adaylar.add(new File("../veri"));
+        adaylar.add(new File("src/veri"));
+        //bir üstteki klasör açıldıysa veri klasörü alt klasörlerden birinde olur
+        File[] altKlasorler=new File(".").listFiles(File::isDirectory);
+        if(altKlasorler!=null)
+            for(File alt:altKlasorler) adaylar.add(new File(alt,"veri"));
+        //son olarak derlenen sınıfların bulunduğu yerden yukarı doğru arıyoruz
+        try{
+            File konum=new File(DosyaIslemleri.class.getProtectionDomain().getCodeSource().getLocation().toURI());
+            while(konum!=null){
+                adaylar.add(new File(konum,"veri"));
+                konum=konum.getParentFile();
+            }
         }
+        catch(Exception e){
+            System.out.println("Program konumu bulunamadı.");
+        }
+        //içi dolu ürün dosyası olan klasöre öncelik veriyoruz
+        for(File klasor:adaylar)
+            if(new File(klasor,"urunler.txt").length()>0) return klasor.getPath();
+        for(File klasor:adaylar)
+            if(new File(klasor,"urunler.txt").isFile()) return klasor.getPath();
         return "veri";
     }
     //ürünleri dosyadan okur
@@ -60,7 +79,7 @@ public class DosyaIslemleri {
         finally{
             //okuma başarılı da olsa hatalı da olsa burası çalışır
             if(hataVar) urunDosyasiniYedekle();
-            System.out.println(liste.size()+" ürün dosyadan okundu.");
+            System.out.println(liste.size()+" ürün dosyadan okundu: "+new File(URUN_DOSYASI).getAbsolutePath());
         }
         return liste;
     }

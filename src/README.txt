@@ -69,13 +69,13 @@ Girerken dikkat edilecekler:
   stok_hareketleri.txt   stok giriş / çıkış geçmişi
   ayarlar.txt            giriş şifresi
   urunler_yedek.txt      ürün dosyasında hatalı satır varsa oluşan yedek
-Program veri klasörünü proje_duzenleme içinde veya bir üst klasörde arıyor.
+veri klasörü projenin ana klasöründedir (src klasörünün yanında).
 
 7. PAKETLER
   app        Main sınıfı (program buradan başlıyor)
   menu       Giris (şifre kontrolü ve menü)
   model      ürün, satış, stok hareketi sınıfları, interface'ler ve Depo<T>
-  ayarlar   MagazaDeposu, UygulamaAyarlari ve thread sınıfları
+  service    MagazaDeposu, UygulamaAyarlari ve thread sınıfları
   util       dosya, biçimlendirme, hesaplama, sıralama ve klavyeden okuma
   exception  kendi yazdığımız exception sınıfları
 
