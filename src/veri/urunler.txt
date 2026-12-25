@@ -1,0 +1,10 @@
+TISORT,T001,Mavi Tişört,349.9,40,0,-,-,M,Yaz,Pamuk,Kısa
+TISORT,T002,Kırmızı Tişört,599.9,25,10,2026-12-15,2026-12-31,L,Yaz,Pike,Kısa
+TISORT,T003,Sweatshirt,799.0,3,0,-,-,XL,Kış,Pamuk,Uzun
+GOMLEK,G001,Siyah Gömlek,899.9,18,15,2026-12-10,2026-12-24,M,Yaz,Keten,Klasik
+GOMLEK,G002,Beyaz Gömlek,749.5,4,0,-,-,L,Kış,Pamuk,İtalyan
+PANTOLON,P001,Kot Pantolon,1299.0,30,0,-,-,M,Denim
+PANTOLON,P002,Kumaş Pantolon,1599.9,12,5,2026-11-01,2026-11-15,L,Yün
+PANTOLON,P003,Deri Pantolon,1099.0,2,0,-,-,S,Pamuk
+ETEK,E001,Etek,100.0,18,5,2026-12-24,2027-01-03,M,Keten
+TISORT,T06,Deneme,200.0,10,0,-,-,S,yaz,pamuk,kısa
