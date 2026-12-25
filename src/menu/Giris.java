@@ -39,7 +39,7 @@ public class Giris {
         System.out.println("1 - Ürünleri listeleme\n2 - Yeni ürün ekleme\n3 - Ürün silme" +
                 "\n4 - Ürün fiyatını güncelleme\n5 - Stok girişi / çıkışı\n6 - Kampanya tanımlama" +
                 "\n7 - İndirim tarihlerini görüntüleme \n8 - Satış kaydı oluşturma\n9 - Ürün ara ve detayları görme" +
-                "\n10 - Kategori bazlı rapor\n11 - Satış geçmişi\n12 - Stok hareketleri\n13 - Genel envanter raporu" +
+                "\n10 - Kategori bazlı rapor\n11 - Satış geçmişi\n12 - Stok hareketleri\n13 - Genel depo raporu" +
                 "\n14 - Şifre değiştirme\n15 - Ürün bilgilerini güncelleme\n0 - Çıkış");
     }
     //Yapılacak İşlemin Seçimi
